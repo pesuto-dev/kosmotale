@@ -1,6 +1,6 @@
 import { AU_M, LY_M } from "@/lib/constants";
 import { cosmosById, filaments } from "@/lib/catalog";
-import { galacticToEquatorial, norm, raDecMeters, warpMeters } from "@/lib/coords";
+import { add, galacticToEquatorial, norm, raDecMeters, scale, sub, warpMeters } from "@/lib/coords";
 import { trueMeters } from "@/lib/positions";
 import type { Vec } from "@/lib/types";
 
@@ -21,18 +21,6 @@ function cross(a: Vec, b: Vec): Vec {
     y: a.z * b.x - a.x * b.z,
     z: a.x * b.y - a.y * b.x,
   };
-}
-
-function add(a: Vec, b: Vec): Vec {
-  return { x: a.x + b.x, y: a.y + b.y, z: a.z + b.z };
-}
-
-function sub(a: Vec, b: Vec): Vec {
-  return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z };
-}
-
-function scale(v: Vec, k: number): Vec {
-  return { x: v.x * k, y: v.y * k, z: v.z * k };
 }
 
 export function buildMilkyWay(count = 4200) {
