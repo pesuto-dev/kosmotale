@@ -1,25 +1,13 @@
 import { getObject, moonById, planetById } from "@/lib/catalog";
+import { hypot, sub } from "@/lib/coords";
 import { formatSpeed } from "@/lib/format";
 import { getLang } from "@/lib/lang";
 import { copy } from "@/lib/messages";
 import { objectName } from "@/lib/present";
 import { trueMeters } from "@/lib/positions";
 import { SATURN_RING_ID } from "@/lib/rings";
-import type { Vec } from "@/lib/types";
 
 const STEP_DAYS = 10 / 86400;
-
-function hypot(v: Vec) {
-  return Math.hypot(v.x, v.y, v.z);
-}
-
-function sub(a: Vec, b: Vec): Vec {
-  return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z };
-}
-
-function separation(a: Vec, b: Vec) {
-  return Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
-}
 
 /** Snelheid in m/s langs de baan. Manen ten opzichte van hun planeet, de rest om de zon. */
 export function orbitalSpeedMps(id: string, jd: number) {
@@ -33,7 +21,7 @@ export function orbitalSpeedMps(id: string, jd: number) {
   };
   const a = at(jd);
   const b = at(jd + STEP_DAYS);
-  return separation(a, b) / (STEP_DAYS * 86400);
+  return hypot(sub(a, b)) / (STEP_DAYS * 86400);
 }
 
 export function speedPhrase(id: string, jd: number) {

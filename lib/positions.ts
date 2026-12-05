@@ -1,8 +1,10 @@
 import { AU_M, LY_M } from "@/lib/constants";
 import { SATURN_RING_ID, SATURN_RINGS_KM } from "@/lib/rings";
 import {
+  add,
   eclipticToEquatorial,
   raDecMeters,
+  scale,
   warpMeters,
 } from "@/lib/coords";
 import {
@@ -24,14 +26,6 @@ import type { Realm, Vec } from "@/lib/types";
 
 const ZERO: Vec = { x: 0, y: 0, z: 0 };
 
-function auToMeters(v: Vec): Vec {
-  return { x: v.x * AU_M, y: v.y * AU_M, z: v.z * AU_M };
-}
-
-function add(a: Vec, b: Vec): Vec {
-  return { x: a.x + b.x, y: a.y + b.y, z: a.z + b.z };
-}
-
 export function planetEclipticAu(id: string, jd: number): Vec {
   if (id === "pluto") return osculatingPositionAu(pluto, jd);
   const p = planetById.get(id);
@@ -43,18 +37,21 @@ export function trueMeters(id: string, jd: number): Vec {
   if (id === "zon") return ZERO;
   if (id === SATURN_RING_ID) return trueMeters("saturnus", jd);
   if (planetById.has(id) || id === "pluto") {
-    return eclipticToEquatorialVec(auToMeters(planetEclipticAu(id, jd)));
+    return eclipticToEquatorialVec(scale(planetEclipticAu(id, jd), AU_M));
   }
   const moon = moonById.get(id);
   if (moon) {
     const parent = planetEclipticAu(moon.parent, jd);
     const rel = osculatingPositionAu(moon, jd);
     return eclipticToEquatorialVec(
-      auToMeters({
-        x: parent.x + rel.x,
-        y: parent.y + rel.y,
-        z: parent.z + rel.z,
-      }),
+      scale(
+        {
+          x: parent.x + rel.x,
+          y: parent.y + rel.y,
+          z: parent.z + rel.z,
+        },
+        AU_M,
+      ),
     );
   }
   const star = starById(id);
