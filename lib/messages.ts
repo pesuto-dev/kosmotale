@@ -1,5 +1,6 @@
 import type { Lang } from "@/lib/lang";
 import { getLang } from "@/lib/lang";
+import type { Kind, Realm } from "@/lib/types";
 
 const en = {
   tagline: "From Earth to the edge of what we can see.",
@@ -150,7 +151,7 @@ const en = {
     "lokale-groep": "Local Group",
     supercluster: "Superclusters",
     heelal: "Observable universe",
-  },
+  } satisfies Record<Realm, string>,
   kind: {
     zon: "star",
     planeet: "planet",
@@ -163,7 +164,7 @@ const en = {
     cluster: "cluster",
     structuur: "structure",
     "zwart-gat": "black hole",
-  },
+  } satisfies Record<Kind, string>,
 };
 
 const nl: typeof en = {

@@ -31,5 +31,5 @@ export function realmLabel(realm: Realm, lang: Lang = getLang()) {
 }
 
 export function kindLabel(kind: Kind, lang: Lang = getLang()) {
-  return copy(lang).kind[kind] ?? kind;
+  return copy(lang).kind[kind];
 }

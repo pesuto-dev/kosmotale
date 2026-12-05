@@ -8,54 +8,6 @@ export const J2000_JD = 2451545.0;
 export const LINEAR_AU = 55;
 export const LOG_SCALE = 32;
 
-export const REALM_LABEL: Record<
-  | "zonnestelsel"
-  | "buitengebied"
-  | "sterren"
-  | "melkweg"
-  | "lokale-groep"
-  | "supercluster"
-  | "heelal",
-  string
-> = {
-  zonnestelsel: "Zonnestelsel",
-  buitengebied: "Oortgebied",
-  sterren: "Sterren",
-  melkweg: "Melkweg",
-  "lokale-groep": "Lokale Groep",
-  supercluster: "Superclusters",
-  heelal: "Waarneembaar heelal",
-};
-
-export const KIND_LABEL: Record<string, string> = {
-  zon: "ster",
-  planeet: "planeet",
-  maan: "maan",
-  dwergplaneet: "dwergplaneet",
-  gordel: "gordel",
-  ringen: "ringen",
-  ster: "ster",
-  stelsel: "sterrenstelsel",
-  cluster: "cluster",
-  structuur: "structuur",
-  "zwart-gat": "zwart gat",
-};
-
-const MONTHS = [
-  "januari",
-  "februari",
-  "maart",
-  "april",
-  "mei",
-  "juni",
-  "juli",
-  "augustus",
-  "september",
-  "oktober",
-  "november",
-  "december",
-];
-
 /** JD om 12:00 UT, dag mag een breuk zijn. */
 export function calendarToJd(year: number, month: number, day: number) {
   let y = year;
@@ -91,15 +43,6 @@ export function jdToCalendar(jd: number) {
   const month = E < 14 ? E - 1 : E - 13;
   const year = month > 2 ? C - 4716 : C - 4715;
   return { year, month, day: Math.floor(day) };
-}
-
-export function formatDutchDate(jd: number) {
-  const { year, month, day } = jdToCalendar(jd);
-  const monthName = MONTHS[month - 1] ?? "";
-  if (year <= 0) {
-    return `${day} ${monthName} ${1 - year} v.Chr.`;
-  }
-  return `${day} ${monthName} ${year}`;
 }
 
 export function jdToYearFloat(jd: number) {
