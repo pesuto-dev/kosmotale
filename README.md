@@ -4,7 +4,7 @@
 
 A small web app for flying through the universe: from Earth to the edge of what we can see. This is a hobby project. No accounts, no database, no API keys.
 
-The case study and the 36-second tour — Earth, top view, the year 2000, then the flight to Sirius — are on [pesuto.dev](https://pesuto.dev/work/kosmotale/) ([Dutch](https://pesuto.dev/nl/work/kosmotale/)). A live copy of the app itself is not online yet.
+The case study and the 36-second tour - Earth, top view, the year 2000, then the flight to Sirius - are on [pesuto.dev](https://pesuto.dev/work/kosmotale/) ([Dutch](https://pesuto.dev/nl/work/kosmotale/)). A live copy of the app itself is not online yet.
 
 ## License
 
@@ -75,10 +75,10 @@ npm run record-demo
 
 With no `--url`, the script starts `next dev` on port 43127, or reuses that port if a server is already listening. `--prod` runs `next build` and serves the static `out/` folder with Node. This app is `output: "export"`, so `next start` does not serve it.
 
-- `--url http://127.0.0.1:43127` — record a server that is already running
-- `--duration 15` — length of the camera path in seconds (default 15, allowed 8–60)
-- `--lang en` or `--lang nl` — interface language. English is the default
-- `--prod` — record the production export instead of the dev server
+- `--url http://127.0.0.1:43127` - record a server that is already running
+- `--duration 15` - length of the camera path in seconds (default 15, allowed 8–60)
+- `--lang en` or `--lang nl` - interface language. English is the default
+- `--prod` - record the production export instead of the dev server
 
 The page cursor is hidden (`cursor: none`). The video is 1280×800; the headed window renders at `deviceScaleFactor` 2. Playwright does not capture the OS cursor.
 
